@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Miracle Press</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <img src="assets/logo.png" class="logo">
+  <h1>Miracle Press</h1>
+  <p>Bringing Stories to Life</p>
+</header>
+
+<section class="titles-section">
+  <h2>Our Titles</h2>
+  <div id="books"></div>
+</section>
+
+<section class="pdf-section">
+  <h2>Read a Sample</h2>
+  <iframe id="pdfViewer" width="100%" height="600px"></iframe>
+</section>
+
+<script>
+async function loadBooks() {
+  const response = await fetch('content/books/index.json');
+  if (!response.ok) return;
+  const books = await response.json();
+  const container = document.getElementById("books");
+
+  books.forEach(book => {
+    const div = document.createElement("div");
+    div.className = "book-card";
+    div.innerHTML = `
+      <img src="${book.cover}" />
+      <h3>${book.title}</h3>
+      <div class="status ${book.status}">${book.status.toUpperCase()}</div>
+      <button onclick="readSample('${book.sample}')">Read Sample</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function readSample(pdf) {
+  document.getElementById("pdfViewer").src = pdf;
+  window.scrollTo({ top: document.querySelector(".pdf-section").offsetTop, behavior: "smooth" });
+}
+
+loadBooks();
+</script>
+
+</body>
+</html>

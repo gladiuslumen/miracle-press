@@ -1,0 +1,20 @@
+backend:
+  name: github
+  repo: gladiuslumen/miracle-press
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "books"
+    label: "Books"
+    folder: "content/books"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Cover Image", name: "cover", widget: "image" }
+      - { label: "Sample PDF", name: "sample", widget: "file" }
+      - { label: "Status", name: "status", widget: "select", options: ["coming", "published"] }
